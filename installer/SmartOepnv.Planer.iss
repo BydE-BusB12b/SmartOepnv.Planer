@@ -5,7 +5,7 @@
 #define MyAppExeName "Smart-OEPNV-Planer.exe"
 #define MyAppPublisher "Smart-ÖPNV"
 #define MyAppURL "https://github.com/BydE-BusB12b/GPSAnsagen"
-#define MyAppVersion "0.4.30"
+#define MyAppVersion "0.4.43"
 
 [Setup]
 AppId={{B4E8F2A1-3C9D-4E7F-8A1B-2D5E6F9C0A3B}
@@ -41,7 +41,10 @@ Name: "desktopicon"; Description: "Desktopsymbol erstellen"; GroupDescription: "
 Name: "launchapp"; Description: "Smart-ÖPNV Planer nach der Installation starten"; GroupDescription: "Abschluss:"; Flags: checkedonce
 
 [Files]
-Source: "..\publish\win-x64\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+#ifndef PublishDir
+#define PublishDir "..\publish\win-x64"
+#endif
+Source: "{#PublishDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"
